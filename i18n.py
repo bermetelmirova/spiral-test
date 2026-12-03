@@ -1,0 +1,157 @@
+"""All texts shown on the web page, in English and Russian.
+
+To add a language: copy the "en" block, translate the values, and add its
+name to LANGUAGES.
+"""
+
+LANGUAGES = {"English": "en", "Русский": "ru"}
+
+T = {
+    "en": {
+        "title": "Spiral tremor check",
+        "subtitle": "Draw a spiral, take a photo, see if the line shows signs of tremor.",
+        "step1": "1 · Add your drawing",
+        "step2": "2 · Your result",
+        "upload": "Photo or scan",
+        "button": "Check my drawing",
+        "tips_title": "For a good result",
+        "tips": ["Photo from <b>straight above</b>, spiral filling most of the frame",
+                 "On a printed template, draw with a <b>blue pen</b>",
+                 "On blank paper, any dark pen or pencil",
+                 "Avoid strong shadows and blur"],
+        "empty_title": "Your result will appear here",
+        "empty_text": "Add a photo of a drawn spiral, or a whole test sheet, on the left.",
+        "error_title": "We couldn't find a drawing",
+        "error_text": "Make sure the spiral is clearly visible, then try again. "
+                      "Cropping the photo to the spiral often helps.",
+        "eyebrow": "Tremor signs",
+        "level": {"low": "Low", "unclear": "Unclear", "elevated": "Elevated"},
+        "summary": {
+            "low": "The line looks steady. No clear signs of tremor were found.",
+            "unclear": "Some signs of shaking, but not enough to be clear.",
+            "elevated": "The line shakes more than in most healthy people's drawings.",
+        },
+        "advice": {
+            "low": "Nothing stands out. If you have symptoms, talk to a doctor anyway: this check can miss things.",
+            "unclear": "Try drawing the spiral again slowly and take a sharp photo from straight above.",
+            "elevated": "Consider showing this to a doctor or neurologist. This tool cannot diagnose anything.",
+        },
+        "what_to_do": "What to do:",
+        "found_many": "Based on {n} spirals found on your page.",
+        "found_whole": "No separate spiral was found, so the whole picture was used.",
+        "found_one": "Based on 1 spiral.",
+        "signs_title": "Key signs",
+        "legend_band": "healthy range",
+        "legend_dot": "your drawing",
+        "signs": {
+            "wobble": ("Shaky line", "small, fast wiggles along the line"),
+            "direction_flips": ("Jerky turns", "the line keeps switching direction instead of curving smoothly"),
+            "wobble_peak": ("Biggest wiggles", "the size of the strongest wiggles"),
+            "spacing_irregularity": ("Uneven loops", "the gaps between the loops vary in size"),
+        },
+        "ratio": "{x:.1f}× a typical healthy drawing",
+        "tag_high": "Higher than most healthy people",
+        "tag_ok": "Within healthy range",
+        "spirals_title_one": "Your spiral",
+        "spirals_title_many": "Your spirals",
+        "spirals_note": "Cleaned drawing. Warm colours show where the AI looked most.",
+        "spiral_n": "Spiral {i}",
+        "lines_title": "Straight lines",
+        "lines_note": "How shaky each line is (longer bar = shakier). <b>Not scored:</b> there's no training "
+                      "data for this test yet, so it can only compare your lines with each other.",
+        "line_n": "Line {j}",
+        "details": "Technical details",
+        "report_label": "Full report (right-click to save)",
+        "details_spiral": "**Spiral {i}:** {p} · AI image model {c} · measurements model {f} · ink: {ink}",
+        "ink_colour": "blue pen, printed template removed",
+        "ink_dark": "dark pen / pencil",
+        "table_head": "| Measurement | Value | Typical healthy (10–90%) | Unusual |",
+        "yes": "yes",
+        "details_line": "**Line {j}:** wobble {w:.2f} · wander {d:.2f} · direction flips {f:.2f} per 100 px",
+        "details_footer": "The score is the average of two models: an image model (ResNet-18) that looks at the "
+                          "whole drawing, and a simple model on the measurements above.",
+        "features": {
+            "wobble": "Line wobble (tremor)", "wobble_peak": "Strongest wobbles",
+            "direction_flips": "Bending direction flips", "spacing_irregularity": "Uneven loop spacing",
+            "roundness": "Roundness", "spacing_trend": "Loop spacing trend", "loops": "Number of loops",
+        },
+        "disclaimer": "Research prototype, not a medical device. It cannot diagnose Parkinson's or any other "
+                      "condition. Photos are processed on this computer and are not uploaded.",
+        "examples": "No photo? Try an example",
+    },
+    "ru": {
+        "title": "Проверка тремора по спирали",
+        "subtitle": "Нарисуйте спираль, сфотографируйте её и узнайте, есть ли в линии признаки тремора.",
+        "step1": "1 · Добавьте рисунок",
+        "step2": "2 · Ваш результат",
+        "upload": "Фото или скан",
+        "button": "Проверить рисунок",
+        "tips_title": "Для хорошего результата",
+        "tips": ["Снимайте <b>строго сверху</b>, чтобы спираль занимала большую часть кадра",
+                 "На распечатанном шаблоне рисуйте <b>синей ручкой</b>",
+                 "На чистом листе подойдёт любая тёмная ручка или карандаш",
+                 "Избегайте сильных теней и размытия"],
+        "empty_title": "Здесь появится ваш результат",
+        "empty_text": "Добавьте слева фото нарисованной спирали или всего тестового листа.",
+        "error_title": "Не удалось найти рисунок",
+        "error_text": "Убедитесь, что спираль хорошо видна, и попробуйте снова. "
+                      "Часто помогает обрезать фото по спирали.",
+        "eyebrow": "Признаки тремора",
+        "level": {"low": "Низкий", "unclear": "Неясно", "elevated": "Повышенный"},
+        "summary": {
+            "low": "Линия выглядит ровной. Явных признаков тремора не найдено.",
+            "unclear": "Есть некоторые признаки дрожания, но их недостаточно для чёткого вывода.",
+            "elevated": "Линия дрожит сильнее, чем в рисунках большинства здоровых людей.",
+        },
+        "advice": {
+            "low": "Ничего необычного. Если у вас есть симптомы, всё равно обратитесь к врачу: "
+                   "эта проверка может что-то упустить.",
+            "unclear": "Попробуйте нарисовать спираль ещё раз, медленно, и сделайте чёткое фото строго сверху.",
+            "elevated": "Стоит показать это врачу или неврологу. Этот инструмент не ставит диагноз.",
+        },
+        "what_to_do": "Что делать:",
+        "found_many": "По {n} спиралям, найденным на странице.",
+        "found_whole": "Отдельная спираль не найдена, поэтому анализировалось всё изображение.",
+        "found_one": "По одной спирали.",
+        "signs_title": "Основные признаки",
+        "legend_band": "норма у здоровых",
+        "legend_dot": "ваш рисунок",
+        "signs": {
+            "wobble": ("Дрожащая линия", "мелкие быстрые колебания вдоль линии"),
+            "direction_flips": ("Рывки в изгибах", "линия то и дело меняет направление вместо плавного изгиба"),
+            "wobble_peak": ("Самые сильные колебания", "размер самых сильных колебаний"),
+            "spacing_irregularity": ("Неровные витки", "расстояния между витками разные"),
+        },
+        "ratio": "{x:.1f}× от типичного рисунка здорового человека",
+        "tag_high": "Выше, чем у большинства здоровых",
+        "tag_ok": "В пределах нормы",
+        "spirals_title_one": "Ваша спираль",
+        "spirals_title_many": "Ваши спирали",
+        "spirals_note": "Очищенный рисунок. Тёплые цвета показывают, куда ИИ смотрел больше всего.",
+        "spiral_n": "Спираль {i}",
+        "lines_title": "Прямые линии",
+        "lines_note": "Насколько дрожит каждая линия (длиннее полоса — сильнее дрожание). <b>Без оценки:</b> "
+                      "для этого теста пока нет обучающих данных, поэтому линии можно только сравнить между собой.",
+        "line_n": "Линия {j}",
+        "details": "Технические подробности",
+        "report_label": "Полный отчёт на английском (правый клик — сохранить)",
+        "details_spiral": "**Спираль {i}:** {p} · модель изображения {c} · модель измерений {f} · чернила: {ink}",
+        "ink_colour": "синяя ручка, печатный шаблон удалён",
+        "ink_dark": "тёмная ручка / карандаш",
+        "table_head": "| Показатель | Значение | Типично у здоровых (10–90%) | Необычно |",
+        "yes": "да",
+        "details_line": "**Линия {j}:** дрожание {w:.2f} · отклонение {d:.2f} · смены направления {f:.2f} на 100 пикс.",
+        "details_footer": "Оценка — среднее двух моделей: модели изображения (ResNet-18), которая смотрит на весь "
+                          "рисунок, и простой модели на основе измерений выше.",
+        "features": {
+            "wobble": "Дрожание линии (тремор)", "wobble_peak": "Самые сильные колебания",
+            "direction_flips": "Смены направления изгиба", "spacing_irregularity": "Неравномерность витков",
+            "roundness": "Округлость", "spacing_trend": "Изменение расстояния между витками",
+            "loops": "Число витков",
+        },
+        "disclaimer": "Исследовательский прототип, не медицинское изделие. Он не может диагностировать болезнь "
+                      "Паркинсона или другие заболевания. Фото обрабатываются на этом компьютере и никуда "
+                      "не загружаются.",
+        "examples": "Нет фото? Попробуйте пример",
+    },
+}

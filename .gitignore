@@ -1,0 +1,20 @@
+# Python / environment
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Local tool settings
+.claude/
+
+# Datasets: large, and they carry their own licences (see data/README.md)
+data/*
+!data/README.md
+
+# CNN weights (5 x 45 MB): too big for a plain git repo
+models/*.pt
+
+# Real test sheets: they contain patient IDs
+examples/sheets/
+examples/phone/*
+!examples/phone/.gitkeep

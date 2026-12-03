@@ -1,0 +1,14 @@
+Cross-validation inside train (by person):
+  all       AUC 0.836   balanced acc 0.788
+  handpd    AUC 0.834   balanced acc 0.794
+  kaggle    AUC 0.736   balanced acc 0.810
+  newhandpd AUC 0.820   balanced acc 0.735
+
+What pushes towards 'patient' (+) or 'healthy' (-), per 1 std:
+  wobble                 +1.55
+  loops                  +0.86
+  direction_flips        +0.71
+  wobble_peak            -0.42
+  roundness              +0.16
+  spacing_trend          +0.11
+  spacing_irregularity   -0.06

@@ -1,0 +1,137 @@
+device: mps
+  fold 0 epoch  1/25  val AUC 0.820
+  fold 0 epoch  2/25  val AUC 0.966
+  fold 0 epoch  3/25  val AUC 0.975
+  fold 0 epoch  4/25  val AUC 0.946
+  fold 0 epoch  5/25  val AUC 0.955
+  fold 0 epoch  6/25  val AUC 0.968
+  fold 0 epoch  7/25  val AUC 0.954
+  fold 0 epoch  8/25  val AUC 0.965
+  fold 0 epoch  9/25  val AUC 0.906
+  fold 0 epoch 10/25  val AUC 0.970
+  fold 0 epoch 11/25  val AUC 0.954
+  fold 0 epoch 12/25  val AUC 0.933
+  fold 0 epoch 13/25  val AUC 0.960
+  fold 0 epoch 14/25  val AUC 0.914
+  fold 0 epoch 15/25  val AUC 0.954
+  fold 0 epoch 16/25  val AUC 0.955
+  fold 0 epoch 17/25  val AUC 0.930
+  fold 0 epoch 18/25  val AUC 0.925
+  fold 0 epoch 19/25  val AUC 0.923
+  fold 0 epoch 20/25  val AUC 0.939
+  fold 0 epoch 21/25  val AUC 0.928
+  fold 0 epoch 22/25  val AUC 0.923
+  fold 0 epoch 23/25  val AUC 0.924
+  fold 0 epoch 24/25  val AUC 0.925
+  fold 0 epoch 25/25  val AUC 0.925
+fold 0: best val AUC 0.975
+  fold 1 epoch  1/25  val AUC 0.838
+  fold 1 epoch  2/25  val AUC 0.855
+  fold 1 epoch  3/25  val AUC 0.853
+  fold 1 epoch  4/25  val AUC 0.859
+  fold 1 epoch  5/25  val AUC 0.887
+  fold 1 epoch  6/25  val AUC 0.878
+  fold 1 epoch  7/25  val AUC 0.875
+  fold 1 epoch  8/25  val AUC 0.871
+  fold 1 epoch  9/25  val AUC 0.869
+  fold 1 epoch 10/25  val AUC 0.882
+  fold 1 epoch 11/25  val AUC 0.868
+  fold 1 epoch 12/25  val AUC 0.876
+  fold 1 epoch 13/25  val AUC 0.869
+  fold 1 epoch 14/25  val AUC 0.878
+  fold 1 epoch 15/25  val AUC 0.880
+  fold 1 epoch 16/25  val AUC 0.886
+  fold 1 epoch 17/25  val AUC 0.887
+  fold 1 epoch 18/25  val AUC 0.893
+  fold 1 epoch 19/25  val AUC 0.895
+  fold 1 epoch 20/25  val AUC 0.889
+  fold 1 epoch 21/25  val AUC 0.891
+  fold 1 epoch 22/25  val AUC 0.895
+  fold 1 epoch 23/25  val AUC 0.896
+  fold 1 epoch 24/25  val AUC 0.896
+  fold 1 epoch 25/25  val AUC 0.896
+fold 1: best val AUC 0.896
+  fold 2 epoch  1/25  val AUC 0.830
+  fold 2 epoch  2/25  val AUC 0.854
+  fold 2 epoch  3/25  val AUC 0.856
+  fold 2 epoch  4/25  val AUC 0.861
+  fold 2 epoch  5/25  val AUC 0.874
+  fold 2 epoch  6/25  val AUC 0.850
+  fold 2 epoch  7/25  val AUC 0.865
+  fold 2 epoch  8/25  val AUC 0.895
+  fold 2 epoch  9/25  val AUC 0.889
+  fold 2 epoch 10/25  val AUC 0.897
+  fold 2 epoch 11/25  val AUC 0.900
+  fold 2 epoch 12/25  val AUC 0.903
+  fold 2 epoch 13/25  val AUC 0.895
+  fold 2 epoch 14/25  val AUC 0.908
+  fold 2 epoch 15/25  val AUC 0.901
+  fold 2 epoch 16/25  val AUC 0.911
+  fold 2 epoch 17/25  val AUC 0.906
+  fold 2 epoch 18/25  val AUC 0.910
+  fold 2 epoch 19/25  val AUC 0.906
+  fold 2 epoch 20/25  val AUC 0.904
+  fold 2 epoch 21/25  val AUC 0.904
+  fold 2 epoch 22/25  val AUC 0.906
+  fold 2 epoch 23/25  val AUC 0.908
+  fold 2 epoch 24/25  val AUC 0.907
+  fold 2 epoch 25/25  val AUC 0.908
+fold 2: best val AUC 0.911
+  fold 3 epoch  1/25  val AUC 0.581
+  fold 3 epoch  2/25  val AUC 0.693
+  fold 3 epoch  3/25  val AUC 0.725
+  fold 3 epoch  4/25  val AUC 0.771
+  fold 3 epoch  5/25  val AUC 0.769
+  fold 3 epoch  6/25  val AUC 0.780
+  fold 3 epoch  7/25  val AUC 0.764
+  fold 3 epoch  8/25  val AUC 0.780
+  fold 3 epoch  9/25  val AUC 0.818
+  fold 3 epoch 10/25  val AUC 0.797
+  fold 3 epoch 11/25  val AUC 0.817
+  fold 3 epoch 12/25  val AUC 0.814
+  fold 3 epoch 13/25  val AUC 0.829
+  fold 3 epoch 14/25  val AUC 0.809
+  fold 3 epoch 15/25  val AUC 0.814
+  fold 3 epoch 16/25  val AUC 0.818
+  fold 3 epoch 17/25  val AUC 0.809
+  fold 3 epoch 18/25  val AUC 0.801
+  fold 3 epoch 19/25  val AUC 0.797
+  fold 3 epoch 20/25  val AUC 0.805
+  fold 3 epoch 21/25  val AUC 0.809
+  fold 3 epoch 22/25  val AUC 0.811
+  fold 3 epoch 23/25  val AUC 0.811
+  fold 3 epoch 24/25  val AUC 0.812
+  fold 3 epoch 25/25  val AUC 0.810
+fold 3: best val AUC 0.829
+  fold 4 epoch  1/25  val AUC 0.909
+  fold 4 epoch  2/25  val AUC 0.940
+  fold 4 epoch  3/25  val AUC 0.921
+  fold 4 epoch  4/25  val AUC 0.918
+  fold 4 epoch  5/25  val AUC 0.954
+  fold 4 epoch  6/25  val AUC 0.948
+  fold 4 epoch  7/25  val AUC 0.937
+  fold 4 epoch  8/25  val AUC 0.921
+  fold 4 epoch  9/25  val AUC 0.949
+  fold 4 epoch 10/25  val AUC 0.947
+  fold 4 epoch 11/25  val AUC 0.956
+  fold 4 epoch 12/25  val AUC 0.956
+  fold 4 epoch 13/25  val AUC 0.955
+  fold 4 epoch 14/25  val AUC 0.968
+  fold 4 epoch 15/25  val AUC 0.970
+  fold 4 epoch 16/25  val AUC 0.967
+  fold 4 epoch 17/25  val AUC 0.961
+  fold 4 epoch 18/25  val AUC 0.966
+  fold 4 epoch 19/25  val AUC 0.969
+  fold 4 epoch 20/25  val AUC 0.970
+  fold 4 epoch 21/25  val AUC 0.968
+  fold 4 epoch 22/25  val AUC 0.970
+  fold 4 epoch 23/25  val AUC 0.971
+  fold 4 epoch 24/25  val AUC 0.970
+  fold 4 epoch 25/25  val AUC 0.969
+fold 4: best val AUC 0.971
+
+Cross-validation inside train (by person), 229s:
+  all       AUC 0.891   balanced acc 0.782
+  handpd    AUC 0.851   balanced acc 0.758
+  kaggle    AUC 0.869   balanced acc 0.833
+  newhandpd AUC 0.903   balanced acc 0.751
