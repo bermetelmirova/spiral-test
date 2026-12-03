@@ -18,3 +18,6 @@ models/*.pt
 examples/sheets/
 examples/phone/*
 !examples/phone/.gitkeep
+
+# The train/test split itself is kept in the repo
+!data/split/
