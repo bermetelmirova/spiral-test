@@ -21,3 +21,6 @@ examples/phone/*
 
 # The train/test split itself is kept in the repo
 !data/split/
+
+# Team password for the share link (python app.py --share)
+.share_password

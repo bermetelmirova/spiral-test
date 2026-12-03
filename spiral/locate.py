@@ -45,6 +45,34 @@ def _angular_coverage(comp, cy, cx):
     return len(np.unique((ang // 10).astype(int))) / 36
 
 
+def _merge_overlapping(boxes, frac=0.5):
+    """One drawing can fall apart into several spiral-like pieces: when its
+    loops are wide apart, the printed template and the pen line between its
+    loops don't touch, so the inner turns become a second shape nested inside
+    the first. Merge boxes that overlap by at least `frac` of the smaller one.
+    Separate drawings on a page don't overlap, so they stay apart."""
+    boxes = list(boxes)
+    merged = True
+    while merged:
+        merged = False
+        for i in range(len(boxes)):
+            for j in range(i + 1, len(boxes)):
+                a, b = boxes[i], boxes[j]
+                iw = min(a[2], b[2]) - max(a[0], b[0])
+                ih = min(a[3], b[3]) - max(a[1], b[1])
+                if iw <= 0 or ih <= 0:
+                    continue
+                smaller = min((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1]))
+                if iw * ih >= frac * smaller:
+                    boxes[i] = (min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3]))
+                    del boxes[j]
+                    merged = True
+                    break
+            if merged:
+                break
+    return boxes
+
+
 def find_spirals(img, debug=False):
     """img: BGR image of any size. Returns a list of (x0, y0, x1, y1) boxes,
     ordered top-to-bottom then left-to-right, each with a margin."""
@@ -82,10 +110,16 @@ def find_spirals(img, debug=False):
                 reason = "not a spiral"
         info.append((x, y, bw, bh, reason or "SPIRAL"))
         if reason is None:
-            m = 0.12 * max(bw, bh)  # margin: the pen line may stray outside
-            x0, y0 = max(0, x - m), max(0, y - m)
-            x1, y1 = min(sw, x + bw + m), min(sh, y + bh + m)
-            boxes.append(tuple(int(round(v / s)) for v in (x0, y0, x1, y1)))
+            boxes.append((x, y, x + bw, y + bh))
+
+    boxes = _merge_overlapping(boxes)
+    out = []
+    for x0, y0, x1, y1 in boxes:
+        m = 0.12 * max(x1 - x0, y1 - y0)  # margin: the pen line may stray outside
+        x0, y0 = max(0, x0 - m), max(0, y0 - m)
+        x1, y1 = min(sw, x1 + m), min(sh, y1 + m)
+        out.append(tuple(int(round(v / s)) for v in (x0, y0, x1, y1)))
+    boxes = out
 
     # Reading order: rows top to bottom, then left to right.
     boxes.sort(key=lambda b: (round(b[1] / (0.25 * h)), b[0]))

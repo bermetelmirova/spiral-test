@@ -35,6 +35,40 @@ from predict import report  # noqa: E402
 from spiral.analyze import Analyzer  # noqa: E402
 
 ANALYZER = Analyzer()
+# Hosted on a server (Hugging Face sets SPACE_ID; modal_app.py sets
+# SPIRAL_HOSTED). Photos are then sent to a server: the privacy text says so,
+# and nothing is kept (see below).
+HOSTED = bool(os.environ.get("SPACE_ID") or os.environ.get("SPIRAL_HOSTED"))
+# `python app.py --share`: Gradio gives a temporary public link (72 h) that
+# tunnels to this Mac. Other people's photos then come over the internet.
+SHARE = "--share" in sys.argv
+PUBLIC = HOSTED or SHARE
+MAX_UPLOAD = "20mb"  # phone photos are 2-8 MB; stops huge uploads
+# A share link is protected by a team password (user name "team"), read from
+# the SPIRAL_PASSWORD environment variable or the git-ignored .share_password
+# file. Without one, --share refuses to start.
+PASSWORD_FILE = ROOT / ".share_password"
+
+
+def share_password():
+    pw = os.environ.get("SPIRAL_PASSWORD", "").strip()
+    if not pw and PASSWORD_FILE.exists():
+        pw = PASSWORD_FILE.read_text().strip()
+    return pw
+
+
+AUTH_MESSAGE = "Spiral tremor check · team testing. Ask the team for the password."
+
+
+def team_auth():
+    """("team", password) for a page other people can reach. Refuses a missing
+    or short password, so the app is never exposed without one."""
+    pw = share_password()
+    if len(pw) < 12:
+        sys.exit(f"A team password of 12+ characters is needed: put it in {PASSWORD_FILE.name} "
+                 "or the SPIRAL_PASSWORD environment variable.")
+    return ("team", pw)
+KEEP_UPLOADS_S = 1800  # Gradio's copies of uploads/outputs are deleted after 30 min
 COLOURS = {"low": ("#2e7d32", "✓"), "unclear": ("#b26a00", "?"), "elevated": ("#c62828", "!")}
 SIGN_KEYS = ["wobble", "direction_flips", "wobble_peak", "spacing_irregularity"]
 
@@ -221,7 +255,8 @@ def step_html(text):
 
 
 def footer_html(t):
-    return f"<p class='disclaimer'>{t['disclaimer']}</p>"
+    privacy = t["privacy_hosted"] if PUBLIC else t["privacy_local"]
+    return f"<p class='disclaimer'>{t['disclaimer']} {privacy}</p>"
 
 
 # ---- events ----------------------------------------------------------------
@@ -235,10 +270,14 @@ def analyze(image, lang_name):
         res = ANALYZER.run_page(page)
     except ValueError:
         return (*render_results("error", t), None, "error")
-    out = Path(tempfile.mkdtemp()) / "report.png"
-    report(page, res, out)
+    # Draw the report into a temporary folder that is removed straight away:
+    # Gradio gets the picture itself, so no copy of anyone's drawing is left here.
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "report.png"
+        report(page, res, out)
+        report_rgb = cv2.cvtColor(cv2.imread(str(out)), cv2.COLOR_BGR2RGB)
     state = {"res": res}
-    return (*render_results(state, t), str(out), state)
+    return (*render_results(state, t), report_rgb, state)
 
 
 def switch_language(lang_name, state):
@@ -298,9 +337,10 @@ CSS = """
 .disclaimer {font-size: .85rem; opacity: .75; text-align: center; margin-top: 8px;}
 """
 
+THEME = gr.themes.Soft(primary_hue="indigo", radius_size="lg")
 EN = T["en"]
 
-with gr.Blocks(title="Spiral test") as demo:
+with gr.Blocks(title="Spiral test", delete_cache=(KEEP_UPLOADS_S, KEEP_UPLOADS_S)) as demo:
     state = gr.State(None)
     lang = gr.Radio(list(LANGUAGES), value="English", label="Language · Язык", show_label=False,
                     container=False, elem_classes="lang")
@@ -337,6 +377,8 @@ with gr.Blocks(title="Spiral test") as demo:
                 [header, step1, inp, btn, tips, step2, acc, report_img, footer] + results)
 
 if __name__ == "__main__":
-    # 127.0.0.1 only: the page is reachable from this Mac, not the network.
-    demo.launch(server_name="127.0.0.1", server_port=7860, share=False, css=CSS,
-                theme=gr.themes.Soft(primary_hue="indigo", radius_size="lg"))
+    # Locally: 127.0.0.1 only, so the page is reachable from this Mac, not the
+    # network. On Hugging Face the server must accept outside connections.
+    demo.launch(server_name="0.0.0.0" if HOSTED else "127.0.0.1", server_port=7860, share=SHARE, css=CSS,
+                theme=THEME, auth=team_auth() if SHARE else None, auth_message=AUTH_MESSAGE,
+                max_file_size=MAX_UPLOAD)

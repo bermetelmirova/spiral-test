@@ -1,20 +1,20 @@
 
 TEST, per drawing (146 drawings)
   model            AUC  bal.acc   sens   spec   AUC per dataset
-  cnn            0.907    0.802   0.77   0.83   handpd 0.88  kaggle 0.81  newhandpd 0.96
+  cnn            0.907    0.805   0.74   0.87   handpd 0.88  kaggle 0.80  newhandpd 0.97
   features       0.840    0.736   0.77   0.70   handpd 0.80  kaggle 0.73  newhandpd 0.91
-  combined       0.890    0.785   0.80   0.77   handpd 0.85  kaggle 0.85  newhandpd 0.96
+  combined       0.889    0.774   0.77   0.77   handpd 0.85  kaggle 0.85  newhandpd 0.96
 
 TEST, per person: average of their drawings (38 people)
   model            AUC  bal.acc   sens   spec   AUC per dataset
-  cnn            0.914    0.804   0.75   0.86   handpd 0.88  kaggle 1.00  newhandpd 0.98
+  cnn            0.914    0.804   0.75   0.86   handpd 0.90  kaggle 1.00  newhandpd 0.98
   features       0.863    0.768   0.75   0.79   handpd 0.78  kaggle 0.78  newhandpd 0.98
-  combined       0.899    0.789   0.79   0.79   handpd 0.87  kaggle 1.00  newhandpd 0.98
+  combined       0.896    0.824   0.79   0.86   handpd 0.87  kaggle 0.89  newhandpd 0.98
 
 TEST as simulated phone photos (tilt, shadow, warm light, blur, JPEG)
   model            AUC  bal.acc   sens   spec   AUC per dataset
-  cnn            0.890    0.787   0.76   0.81   handpd 0.86  kaggle 0.69  newhandpd 0.96
+  cnn            0.890    0.771   0.73   0.81   handpd 0.86  kaggle 0.70  newhandpd 0.96
   features       0.850    0.767   0.82   0.72   handpd 0.82  kaggle 0.85  newhandpd 0.90
-  combined       0.880    0.790   0.81   0.77   handpd 0.85  kaggle 0.91  newhandpd 0.95
+  combined       0.880    0.779   0.78   0.77   handpd 0.85  kaggle 0.90  newhandpd 0.95
 
-Saved /Users/bermetelmirova/ML+AI Project/spiral-test/models/test_results.json
+Saved /Users/bermetelmirova/devolution/spiral-test/models/test_results.json

@@ -76,7 +76,10 @@ T = {
             "roundness": "Roundness", "spacing_trend": "Loop spacing trend", "loops": "Number of loops",
         },
         "disclaimer": "Research prototype, not a medical device. It cannot diagnose Parkinson's or any other "
-                      "condition. Photos are processed on this computer and are not uploaded.",
+                      "condition.",
+        "privacy_local": "Photos are processed on this computer and are not uploaded.",
+        "privacy_hosted": "Photos are sent to the server only for this check and are deleted within an hour. "
+                          "Please don't upload pictures that show names or patient IDs.",
         "examples": "No photo? Try an example",
     },
     "ru": {
@@ -150,8 +153,10 @@ T = {
             "loops": "Число витков",
         },
         "disclaimer": "Исследовательский прототип, не медицинское изделие. Он не может диагностировать болезнь "
-                      "Паркинсона или другие заболевания. Фото обрабатываются на этом компьютере и никуда "
-                      "не загружаются.",
+                      "Паркинсона или другие заболевания.",
+        "privacy_local": "Фото обрабатываются на этом компьютере и никуда не загружаются.",
+        "privacy_hosted": "Фото отправляются на сервер только для этой проверки и удаляются в течение часа. "
+                          "Не загружайте снимки, на которых видны имена или номера пациентов.",
         "examples": "Нет фото? Попробуйте пример",
     },
 }

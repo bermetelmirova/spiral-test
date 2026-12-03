@@ -96,18 +96,20 @@ def report(page, res, out):
 
     if ln:
         ax = fig.add_subplot(gs[n + 1, :])
-        gap = 0
         for j, l in enumerate(ln):
             c, m = l["curve"], l["measurements"]
-            dev = c["y"] - c["straight"]
-            off = gap   # y axis is inverted, so L1 ends up on top
-            ax.plot(c["x"] - c["x"][0], dev + off, lw=1.2,
+            # The curve is in the line's own box, in working-size pixels.
+            # Put it back where it is on the page, same scale both ways.
+            x0, y0, x1, _ = l["box"]
+            k = len(c["x"]) / max(x1 - x0, 1)    # working px per image px
+            X, ox, oy = c["x"] - c["x"][0], x0 * k, y0 * k
+            ax.plot(X + ox, c["y"] + oy, lw=1.2,
                     label=f"L{j + 1}: wobble {m['wobble']:.1f}, wander {m['wander']:.1f}, flips {m['direction_flips']:.1f}")
-            ax.axhline(off, color="#2e7d32", ls="--", lw=0.8)
-            gap += max(12, 2.5 * np.abs(dev).max())
-        ax.invert_yaxis()
+            ax.plot(X + ox, c["straight"] + oy, color="#2e7d32", ls="--", lw=0.8)
+        ax.set_aspect("equal", adjustable="datalim")   # true scale: no stretching
+        ax.invert_yaxis()                               # page coordinates: down is down
         ax.set_yticks([])
-        ax.set_xlabel("along the line (px)   -  dashed = perfectly straight")
+        ax.set_xlabel("across the page (px), true scale   -   dashed = best straight line through each line")
         ax.set_title("Straight-line test: measured only. No training data for lines yet, so no score.", color="#555")
         ax.legend(loc="center left", bbox_to_anchor=(1.0, 0.5), fontsize=9, frameon=False)
 
